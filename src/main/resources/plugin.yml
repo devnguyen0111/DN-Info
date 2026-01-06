@@ -1,0 +1,32 @@
+name: DN-Info
+version: "0.2"
+main: org.dnplugins.dNInfo.DNInfo
+api-version: "1.21"
+load: STARTUP
+authors: [devnguyen0111]
+description: Advanced Discord integration for Minecraft servers with real-time statistics and notifications
+website: https://devnguyen.xyz
+
+commands:
+  dninfo:
+    description: Main command for DN-Info plugin
+    usage: /<command> [update|reload|info|help]
+    aliases: [dni, dn-info]
+
+permissions:
+  dninfo.*:
+    description: All DN-Info permissions
+    default: op
+    children:
+      dninfo.update: true
+      dninfo.reload: true
+      dninfo.info: true
+  dninfo.update:
+    description: Allows manual update of Discord stats
+    default: op
+  dninfo.reload:
+    description: Allows reloading plugin configuration
+    default: op
+  dninfo.info:
+    description: Allows viewing plugin information
+    default: true

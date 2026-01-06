@@ -1,0 +1,100 @@
+# Discord Webhook Configuration
+webhook:
+  # Discord Webhook URL
+  url: "YOUR_WEBHOOK_URL_HERE"
+
+  # Update interval in seconds (default: 60 seconds)
+  update-interval: 60
+
+  # Delete the stats message when server shuts down
+  delete-on-shutdown: false
+
+# Stats Configuration
+# Set to true to enable, false to disable
+stats:
+  # Server Information
+  server-name: true
+  server-version: true
+  server-uptime: true
+  server-ip: true # Show server IP and port
+
+  # Player Statistics
+  online-players: true
+  max-players: true
+  player-list: false # Show list of online players (can be long)
+
+  # Performance Statistics
+  tps: true # Ticks Per Second (now with real-time monitoring!)
+  memory-used: true
+  memory-max: true
+  memory-percentage: true
+  cpu-usage: true # CPU usage percentage (if available)
+  disk-space: true # Disk space usage (if available)
+
+  # World Statistics
+  world-count: true
+  world-names: false # Show list of world names
+  loaded-chunks: true
+  entities: true
+  tile-entities: true # Count of tile entities (chests, furnaces, etc.)
+  mob-count: true # Count of mobs (passive and hostile)
+
+  # Other
+  plugins-count: false
+
+# Message Configuration
+message:
+  # Title of the embed
+  title: "📊 Server Statistics"
+
+  # Color of the embed (hex color code, e.g., 0x00FF00 for green)
+  color: 0x00FF00
+
+  # Footer text
+  footer: "Last updated"
+
+  # Show timestamp
+  show-timestamp: true
+
+  # Thumbnail image URL (optional, leave empty to disable)
+  thumbnail: ""
+
+# Event Notifications
+# These notifications are sent separately from the periodic stats update
+notifications:
+  # Player Join Notification
+  player-join:
+    enabled: false
+    message: "🎮 **{player}** joined the server! ({online} online)"
+    color: 0x00FF00 # Green
+
+  # Player Quit Notification
+  player-quit:
+    enabled: false
+    message: "👋 **{player}** left the server! ({online} online)"
+    color: 0xFF9900 # Orange
+
+  # Player Death Notification
+  player-death:
+    enabled: false
+    message: "💀 **{player}** {death}"
+    color: 0xFF0000 # Red
+
+  # Player Advancement Notification
+  player-advancement:
+    enabled: false
+    message: "🏆 **{player}** made the advancement **{advancement}**!"
+    color: 0xFFD700 # Gold
+
+  # Server Start Notification
+  server-start:
+    enabled: true
+    message: "🟢 **Server is now online!**"
+    color: 0x00FF00 # Green
+
+  # Server Stop Notification
+  server-stop:
+    enabled: true
+    message: "🔴 **Server is now offline!**"
+    color: 0xFF0000 # Red
+
